@@ -1,4 +1,17 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="alternate" hreflang="ru" href="https://tanzzaa.github.io/"><link rel="alternate" hreflang="en" href="https://tanzzaa.github.io/en/"><title>Султан — 3D и 2D моушн-дизайнер, Алматы</title><meta name="description" content="Султан — 3D и 2D моушн-дизайнер из Алматы. Рекламные ролики и анимированные баннеры: от сторис до медиафасада."><meta property="og:type" content="website"><meta property="og:title" content="Султан — 3D и 2D моушн-дизайнер"><meta property="og:description" content="Султан — 3D и 2D моушн-дизайнер из Алматы. Рекламные ролики и анимированные баннеры: от сторис до медиафасада."><meta property="og:image" content="https://tanzzaa.github.io/assets/hero.jpg"><meta property="og:url" content="https://tanzzaa.github.io/"><meta name="theme-color" content="#FFFFFF"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500&family=Onest:wght@400;500;600;700&display=swap">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><script>
+// Автовыбор языка по настройкам браузера. Ручной выбор (кнопка RU/EN) запоминается и важнее.
+(function(){
+  var here='ru';
+  var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+  var want=saved;
+  if(!want){
+    var langs=navigator.languages||[navigator.language||''];
+    want='en';
+    for(var i=0;i<langs.length;i++){ if(/^(ru|kk|uk|be|ky|uz|tg)(-|$)/i.test(langs[i])){ want='ru'; break; } }
+  }
+  if(want!==here){ location.replace(want==='en'?'en/':'./'); }
+})();
+</script><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="alternate" hreflang="ru" href="https://tanzzaa.github.io/"><link rel="alternate" hreflang="en" href="https://tanzzaa.github.io/en/"><title>Султан — 3D и 2D моушн-дизайнер, Алматы</title><meta name="description" content="Султан — 3D и 2D моушн-дизайнер из Алматы. Рекламные ролики и анимированные баннеры: от сторис до медиафасада."><meta property="og:type" content="website"><meta property="og:title" content="Султан — 3D и 2D моушн-дизайнер"><meta property="og:description" content="Султан — 3D и 2D моушн-дизайнер из Алматы. Рекламные ролики и анимированные баннеры: от сторис до медиафасада."><meta property="og:image" content="https://tanzzaa.github.io/assets/hero.jpg"><meta property="og:url" content="https://tanzzaa.github.io/"><meta name="theme-color" content="#FFFFFF"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500&family=Onest:wght@400;500;600;700&display=swap">
 <style>
 body{margin:0;background:#E9ECEF}
 a{color:#101010;text-decoration:none}a:hover{opacity:.75}
@@ -143,4 +156,4 @@ a:focus-visible{outline:2px solid #2346D9;outline-offset:3px;border-radius:30px}
   });
 })();
 </script>
-</body></html>
+<script>document.querySelectorAll('a[hreflang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.getAttribute('hreflang'))}catch(e){}})});</script></body></html>
