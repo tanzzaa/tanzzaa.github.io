@@ -2,12 +2,26 @@
 // Собирает: заходы, страницу (RU/EN), откуда пришли, страну/город, браузер, ОС, размер экрана,
 // плюс события: клики по контактам, открытие роликов, дочитали ли до конца, сколько пробыли.
 // Свои визиты не считать: один раз открыть сайт с #toggle-goatcounter в конце адреса.
+// Персональные ссылки: tanzzaa.github.io/?ref=citix — визит и все клики помечаются меткой citix.
 (function(){
   var CODE = 'tanzzaa'; // код сайта в GoatCounter (адрес tanzzaa.goatcounter.com)
   var lang = document.documentElement.lang || 'ru';
 
+  // Персональная метка из ссылки: ?ref=citix или ?utm_source=linkedin.
+  // Запоминаем на время визита, чтобы привязать к ней все клики.
+  var REF = '';
+  try {
+    var q = new URLSearchParams(location.search);
+    REF = (q.get('ref') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+    if (REF) sessionStorage.setItem('gcref', REF); else REF = sessionStorage.getItem('gcref') || '';
+  } catch (e) {}
+
   window.goatcounter = window.goatcounter || {};
   window.goatcounter.endpoint = 'https://' + CODE + '.goatcounter.com/count';
+  // адрес страницы без ?ref=..., чтобы RU и EN не дробились на много строк
+  window.goatcounter.path = function(p){ return location.pathname || '/'; };
+  // если пришли по персональной ссылке — источником считаем метку
+  if (REF) window.goatcounter.referrer = function(r){ return REF; };
 
   var s = document.createElement('script');
   s.async = true;
@@ -18,7 +32,8 @@
   // отправить событие; если счётчик ещё не загрузился — подождать
   var queue = [];
   function send(name, title){
-    var e = {path: lang + '/' + name, title: title || name, event: true};
+    // с меткой событие выглядит так: ru/click-telegram~citix
+    var e = {path: lang + '/' + name + (REF ? '~' + REF : ''), title: title || name, event: true};
     if (window.goatcounter.count) window.goatcounter.count(e); else queue.push(e);
   }
   s.addEventListener('load', function(){
