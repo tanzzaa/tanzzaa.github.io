@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tanzzaa.github.io/sitemap.xml
+Sitemap: https://tanzzaa.com/sitemap.xml

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://tanzzaa.github.io/</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://tanzzaa.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tanzzaa.github.io/en/"/>
+    <loc>https://tanzzaa.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tanzzaa.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tanzzaa.com/en/"/>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://tanzzaa.github.io/en/</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://tanzzaa.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tanzzaa.github.io/en/"/>
+    <loc>https://tanzzaa.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tanzzaa.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tanzzaa.com/en/"/>
     <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>
