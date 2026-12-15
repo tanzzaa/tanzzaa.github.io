@@ -5,7 +5,8 @@
 // Персональные ссылки: tanzzaa.com/?ref=citix — визит и все клики помечаются меткой citix.
 (function(){
   var CODE = 'tanzzaa'; // код сайта в GoatCounter (адрес tanzzaa.goatcounter.com)
-  var lang = document.documentElement.lang || 'ru';
+  // Отдельная страница может задать свою метку событий: <html data-stats="...">
+  var lang = document.documentElement.getAttribute('data-stats') || document.documentElement.lang || 'ru';
 
   // Персональная метка из ссылки: ?ref=citix или ?utm_source=linkedin.
   // Запоминаем на время визита, чтобы привязать к ней все клики.
