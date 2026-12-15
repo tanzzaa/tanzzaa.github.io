@@ -1,6 +1,6 @@
 // Невидимая статистика сайта (GoatCounter). На странице ничего не показывает.
 // Собирает: заходы, страницу (RU/EN), откуда пришли, страну/город, браузер, ОС, размер экрана,
-// плюс события: клики по контактам, открытие роликов, дочитали ли до конца, сколько пробыли.
+// плюс события: открытие CV кнопкой в шапке, смена языка, клики по контактам, открытие роликов, дочитали ли до конца, сколько пробыли.
 // Свои визиты не считать: один раз открыть сайт с #toggle-goatcounter в конце адреса.
 // Персональные ссылки: tanzzaa.com/?ref=citix — визит и все клики помечаются меткой citix.
 (function(){
@@ -51,9 +51,15 @@
     if (href === '#contacts') return 'click-discuss-project';
     return null;
   }
+  // шапка: кнопка CV на главной и переключатель языка (возврат из CV не считаем)
+  function headClick(a){
+    var to = a.getAttribute('data-lang');
+    if (to){ if (to !== document.documentElement.lang) send('lang-' + to, 'Язык ' + to.toUpperCase()); }
+    else if (lang.indexOf('cv') !== 0) send('open-cv', 'Открыли CV');
+  }
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]');
-    if (a){ if (a.closest('.sitehead')) return; var n = linkName(a.getAttribute('href')); if (n) send(n, a.textContent.trim()); return; }
+    if (a){ if (a.closest('.sitehead')) { headClick(a); return; } var n = linkName(a.getAttribute('href')); if (n) send(n, a.textContent.trim()); return; }
     var card = e.target.closest && e.target.closest('[data-vimeo]');
     if (card) openVideo(card);
   }, true);
