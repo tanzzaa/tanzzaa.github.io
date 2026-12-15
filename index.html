@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><script>
-// Язык выбирается автоматически по настройкам браузера.
+// Язык: сначала выбор в шапке, если его не было, то настройки браузера.
 (function(){
   var here='ru';
   var want;
@@ -8,9 +8,11 @@
     want='en';
     for(var i=0;i<langs.length;i++){ if(/^(ru|kk|uk|be|ky|uz|tg)(-|$)/i.test(langs[i])){ want='ru'; break; } }
   }
+  try{ var saved=localStorage.getItem('lang'); if(saved==='ru'||saved==='en') want=saved; }catch(e){}
   if(want!==here){ location.replace((want==='en'?'en/':'./')+location.search+location.hash); }
 })();
 </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="google-site-verification" content="fn341_cNZpkiDSoGe3Fb-QxY_hfTIzRq4jAZAS2cvRk"><link rel="alternate" hreflang="ru" href="https://tanzzaa.com/"><link rel="alternate" hreflang="en" href="https://tanzzaa.com/en/"><title>Султан — 3D и 2D моушн-дизайнер, Алматы</title><meta name="description" content="Султан — 3D и 2D моушн-дизайнер из Алматы. Рекламные ролики и анимированные баннеры: от сторис до медиафасада."><meta property="og:type" content="website"><meta property="og:title" content="Султан — 3D и 2D моушн-дизайнер"><meta property="og:description" content="Султан — 3D и 2D моушн-дизайнер из Алматы. Рекламные ролики и анимированные баннеры: от сторис до медиафасада."><meta property="og:image" content="https://tanzzaa.com/assets/og.jpg"><meta property="og:url" content="https://tanzzaa.com/"><meta property="og:site_name" content="Султан · моушн-дизайн"><meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Султан, 3D и 2D моушн-дизайн: рекламные ролики и анимация для брендов"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Султан — 3D и 2D моушн-дизайнер"><meta name="twitter:description" content="Султан — 3D и 2D моушн-дизайнер из Алматы. Рекламные ролики и анимированные баннеры: от сторис до медиафасада."><meta name="twitter:image" content="https://tanzzaa.com/assets/og.jpg"><meta name="theme-color" content="#FFFFFF"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/header.css?v=2">
 <style>
 body{margin:0;background:#E9ECEF}
 a{color:#101010;text-decoration:none}a:hover{opacity:.75}
@@ -46,6 +48,7 @@ a:focus-visible{outline:2px solid #2346D9;outline-offset:3px;border-radius:30px}
 </style></head><body><div style="background: #E9ECEF; padding: clamp(8px, 1.2vw, 16px); font-family: Onest, sans-serif; color: #101010">
 <div style="max-width: 1360px; margin: 0 auto; overflow: hidden; border-radius: 32px; background: #FFFFFF">
 <section style="padding: 10px 10px 0">
+<header class="sitehead"><a class="cv-btn" href="cv/">CV</a><div class="lang" role="group" aria-label="Язык"><a href="./" data-lang="ru" lang="ru" hreflang="ru" aria-label="Русский" aria-current="page">RU</a><a href="en/" data-lang="en" lang="en" hreflang="en" aria-label="English">EN</a></div></header>
 <svg role="img" aria-label="Sultan" viewBox="0 0 1000 150" style="position: sticky; top: 0; z-index: 0; display: block; width: 100%; padding: 14px 6px 0; box-sizing: border-box"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Archivo, sans-serif" font-weight="500" font-size="200" fill="#101010" style="font-stretch: 125%">SULTAN</text></svg>
 <div style="position: relative; z-index: 1; margin-top: clamp(12px, 1.4vw, 20px); min-height: 640px; overflow: hidden; border-radius: 26px; background: #9BD94A; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(20px, 3vw, 40px); box-sizing: border-box">
 <img class="hero-img" src="assets/hero.jpg" alt="Кадр из 3D-ролика Celimax: флакон на зелёном фоне" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center">
@@ -174,5 +177,6 @@ a:focus-visible{outline:2px solid #2346D9;outline-offset:3px;border-radius:30px}
   });
 })();
 </script>
-<script src="assets/stats.js" defer></script>
+<script src="assets/header.js" defer></script>
+<script src="assets/stats.js?v=3" defer></script>
 </body></html>

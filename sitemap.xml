@@ -12,4 +12,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tanzzaa.com/en/"/>
     <lastmod>2026-12-11</lastmod>
   </url>
+  <url>
+    <loc>https://tanzzaa.com/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tanzzaa.com/cv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tanzzaa.com/en/cv/"/>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://tanzzaa.com/en/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tanzzaa.com/cv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tanzzaa.com/en/cv/"/>
+    <lastmod>2026-12-15</lastmod>
+  </url>
 </urlset>

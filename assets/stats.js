@@ -53,7 +53,7 @@
   }
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]');
-    if (a){ var n = linkName(a.getAttribute('href')); if (n) send(n, a.textContent.trim()); return; }
+    if (a){ if (a.closest('.sitehead')) return; var n = linkName(a.getAttribute('href')); if (n) send(n, a.textContent.trim()); return; }
     var card = e.target.closest && e.target.closest('[data-vimeo]');
     if (card) openVideo(card);
   }, true);
